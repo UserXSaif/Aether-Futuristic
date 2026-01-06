@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Filter, SlidersHorizontal } from 'lucide-react';
 import { products } from '../data/products';
 import ProductCard from '../components/ProductCard';
 
@@ -269,7 +268,7 @@ const Shop = () => {
                     }
                 }}
             >
-                {filteredProducts.map((product, index) => (
+                {filteredProducts.map((product) => (
                     <motion.div
                         key={product.id}
                         variants={{

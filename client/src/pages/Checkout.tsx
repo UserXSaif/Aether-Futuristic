@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle, CreditCard, ShoppingBag, Truck } from 'lucide-react';
+import { CheckCircle, CreditCard, ShoppingBag, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';

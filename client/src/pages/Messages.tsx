@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
-import { Send, Inbox, MessageCircle, Clock, CheckCheck, Mic, MicOff, Phone, Video, Play, Pause } from 'lucide-react';
+import { Send, Inbox, MessageCircle, Clock, CheckCheck, Mic, MicOff, Phone, Video } from 'lucide-react';
 
 interface Message {
     id: number;
@@ -30,11 +30,8 @@ const Messages = () => {
     const [recordingTime, setRecordingTime] = useState(0);
     const [isVoiceCall, setIsVoiceCall] = useState(false);
     const [isVideoCall, setIsVideoCall] = useState(false);
-    const [playingVoiceId, setPlayingVoiceId] = useState<number | null>(null);
-    const [voicePlaybackTime, setVoicePlaybackTime] = useState(0);
     const conversationEndRef = useRef<HTMLDivElement>(null);
     const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null);
-    const playbackIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
     // Mock messages data with conversation history
     const [messages, setMessages] = useState<Message[]>([
@@ -280,41 +277,7 @@ const Messages = () => {
         return `${mins}:${secs.toString().padStart(2, '0')}`;
     };
 
-    const handlePlayVoice = (voiceId: number, duration: number) => {
-        if (playingVoiceId === voiceId) {
-            // Pause
-            setPlayingVoiceId(null);
-            if (playbackIntervalRef.current) {
-                clearInterval(playbackIntervalRef.current);
-            }
-        } else {
-            // Play
-            setPlayingVoiceId(voiceId);
-            setVoicePlaybackTime(0);
 
-            playbackIntervalRef.current = setInterval(() => {
-                setVoicePlaybackTime(prev => {
-                    if (prev >= duration) {
-                        setPlayingVoiceId(null);
-                        if (playbackIntervalRef.current) {
-                            clearInterval(playbackIntervalRef.current);
-                        }
-                        return 0;
-                    }
-                    return prev + 1;
-                });
-            }, 1000);
-        }
-    };
-
-    // Cleanup playback interval
-    useEffect(() => {
-        return () => {
-            if (playbackIntervalRef.current) {
-                clearInterval(playbackIntervalRef.current);
-            }
-        };
-    }, []);
 
     const getTypeColor = (type: string) => {
         switch (type) {

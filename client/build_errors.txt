@@ -1,0 +1,8 @@
+﻿
+> aether-client@0.1.0 build
+> tsc && vite build
+
+src/pages/Messages.tsx(3,84): error TS6133: 'Play' is declared but its value is never read.
+src/pages/Messages.tsx(3,90): error TS6133: 'Pause' is declared but its value is never read.
+src/pages/Messages.tsx(34,12): error TS6133: 'voicePlaybackTime' is declared but its value is never read.
+src/pages/Messages.tsx(283,11): error TS6133: 'handlePlayVoice' is declared but its value is never read.

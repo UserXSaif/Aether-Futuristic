@@ -346,7 +346,7 @@ const ProductDetails = () => {
                                 </div>
                             </div>
                             <button
-                                onClick={() => addToCart({ ...product, quantity, image: '' })}
+                                onClick={() => addToCart({ ...product, id: product.id.toString(), quantity, image: product.image })}
                                 className="w-full py-4 bg-white text-black font-bold tracking-widest hover:bg-aether-cyan transition-colors flex items-center justify-center gap-2"
                             >
                                 <ShoppingBag className="w-5 h-5" />
